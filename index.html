@@ -3237,6 +3237,7 @@ function buildTranslatedData(code){
       const U = 'https://www.youtube.com/playlist?list=PLuhZ6_ONjgIlvbPxu5Tzr77EEqI8H3lhh';
       const it = g.items.find(x => /PLuhZ6_ONjgIlvbPxu5Tzr77EEqI8H3lhh/.test(x.url||''));
       if (it) { it.name = 'Centro de Educaci\u00f3n para la Salud de Stanford'; it.desc = 'Lista de reproducci\u00f3n de videos de educaci\u00f3n general sobre la salud.'; }
+      if (it) { g.items.splice(g.items.indexOf(it),1); g.items.unshift(it); }
       else g.items.push({ name:'Centro de Educaci\u00f3n para la Salud de Stanford', desc:'Lista de reproducci\u00f3n de videos de educaci\u00f3n general sobre la salud.', meta:'YouTube video', url:U });
     })();
   if (sub) sub.items.push({ name:'Stopping Smoking (Chest Heart & Stroke Scotland)', desc:'Plain-English guide to quitting smoking. Source: Scotland (UK).', meta:'chss.org.uk/resources-hub/stopping-smoking/' });
@@ -3517,6 +3518,7 @@ function applyLanguage(code, displayName){
   const t = I18N[code] || I18N.en;
   UI = t.ui;
   currentLang = code;
+  try { localStorage.setItem('faircareLang', code); } catch (e) {}
   const fallback = DATA.en;
   const data = DATA[code];
 
@@ -3605,7 +3607,14 @@ document.querySelectorAll('.lang-option').forEach(opt => {
     closeLangMenu();
   });
 });
-applyLanguage('en', 'English');
+(function(){
+  var saved = null; try { saved = localStorage.getItem('faircareLang'); } catch (e) {}
+  var opt = saved && document.querySelector('.lang-option[data-lang="' + saved + '"]');
+  if (opt && I18N[saved]) {
+    document.querySelectorAll('.lang-option').forEach(function(o){ o.setAttribute('aria-checked', o === opt ? 'true' : 'false'); });
+    applyLanguage(saved, opt.dataset.native || opt.textContent);
+  } else { applyLanguage('en', 'English'); }
+})();
 </script>
 </body>
 </html>
