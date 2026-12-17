@@ -3519,6 +3519,7 @@ function applyLanguage(code, displayName){
   UI = t.ui;
   currentLang = code;
   try { localStorage.setItem('faircareLang', code); } catch (e) {}
+  try { var h = location.hostname; var dom = /(^|\.)faircarehealth\.org$/.test(h) ? '; domain=faircarehealth.org' : ''; document.cookie = 'faircareLang=' + code + '; max-age=31536000; path=/; SameSite=Lax' + dom; } catch (e) {}
   const fallback = DATA.en;
   const data = DATA[code];
 
@@ -3609,6 +3610,7 @@ document.querySelectorAll('.lang-option').forEach(opt => {
 });
 (function(){
   var saved = null; try { saved = localStorage.getItem('faircareLang'); } catch (e) {}
+  if (!saved) { try { var m = document.cookie.match(/(?:^|; )faircareLang=([a-z]+)/); if (m) saved = m[1]; } catch (e) {} }
   var opt = saved && document.querySelector('.lang-option[data-lang="' + saved + '"]');
   if (opt && I18N[saved]) {
     document.querySelectorAll('.lang-option').forEach(function(o){ o.setAttribute('aria-checked', o === opt ? 'true' : 'false'); });
