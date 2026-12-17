@@ -108,6 +108,7 @@
   }
   .wordmark{font-size:28px;}
   .wordmark span{color:var(--teal-dark);}
+  .wordmark .hl{color:var(--gold);}
   .tagline{
     font-family:'Public Sans',sans-serif; color:var(--ink-muted);
     font-size:15px; max-width:360px; text-align:right;
@@ -296,7 +297,7 @@
 </div>
 
 <header class="site-header">
-  <h1 class="wordmark">Fair<span>Care</span></h1>
+  <h1 class="wordmark">Fair<span>Care</span> <span class="hl">Health</span></h1>
   <p class="tagline" id="tagline">Orange County health, benefits &amp; education resources — in your language.</p>
 </header>
 
@@ -2924,6 +2925,94 @@ function buildTranslatedData(code){
   (function(){ const U = 'https://www.youtube.com/playlist?list=PLUMGj5aa3O5ugLPk_eFfbiUIu0SNCWyOE'; const mw = DATA.en.education.find(g => g.title === 'Maintaining Well-Being'); if (mw && !mw.items.some(x => x.url === U)) { const k = mw.items.findIndex(x => x.name === 'UCLA meditation videos'); mw.items.splice(k >= 0 ? k + 1 : 0, 0, { name:'UCLA meditation videos (2)', desc:'Guided meditation videos for well-being.', meta:'YouTube video', url:U }); } })();
   (function(){ const mw = DATA.en.education.find(g => g.title === 'Maintaining Well-Being'); if (!mw) return; mw.items = mw.items.filter(x => !/PLw0lBK4PlwF5z7LomqhlVZ7EfCgVk462I/.test(x.url || '')); const SV = 'https://www.youtube.com/watch?v=BszhjnHOX_E&t=1s'; if (!mw.items.some(x => x.url === SV)) mw.items.push({ name:'YouTube video \u2014 Sleep (2)', desc:'Sleep video.', meta:'YouTube video', url:SV }); mw.items.forEach(function(x){ x.grp = /PLUMGj5aa3O5ugLPk_eFfbiUIu0SNCWyOE/.test(x.url || '') ? 'Meditation' : /7cc_L-iDBJU|BszhjnHOX_E/.test(x.url || '') ? 'Sleep' : 'Education'; }); const ord = { Education:0, Sleep:1, Meditation:2 }; mw.items.sort((a, c) => ord[a.grp] - ord[c.grp]); mw.items.forEach(function(x){ if (x.name === 'UCLA meditation videos (2)') x.name = 'UCLA meditation videos'; }); })();
   (function(){
+    const L = MATRIX.copd && MATRIX.copd.langs.es; if (!L || !L.links) return;
+    const U = 'https://www.youtube.com/watch?v=zbMs4efhkXE';
+    const act = toLinkArray(L.links.activity).filter(x => !/zbMs4efhkXE/.test(x.url||''));
+    const i = act.findIndex(x => /mpBsemGwCLY/.test(x.url||''));
+    act.splice(i + 1, 0, { url:U, label:'Respiraci\u00f3n abdominal' });
+    L.links.activity = act;
+  })();
+  (function(){
+    const L = MATRIX.copd && MATRIX.copd.langs.en; if (!L || !L.links) return;
+    const U = 'https://www.youtube.com/watch?v=7kpJ0QlRss4&t=2s';
+    const act = toLinkArray(L.links.activity).filter(x => !/7kpJ0QlRss4/.test(x.url||''));
+    const i = act.findIndex(x => /4zPHpOJSpi8/.test(x.url||''));
+    act.splice(i + 1, 0, { url:U, label:'Pursed Lip Breathing' });
+    L.links.activity = act;
+  })();
+  (function(){
+    const L = MATRIX.copd && MATRIX.copd.langs.es; if (!L || !L.links) return;
+    const U = 'https://www.youtube.com/watch?v=mpBsemGwCLY';
+    const act = toLinkArray(L.links.activity).filter(x => !/mpBsemGwCLY/.test(x.url||''));
+    L.links.activity = [{ url:U, label:'Respiraci\u00f3n con labios fruncidos' }].concat(act);
+  })();
+  (function(){
+    const L = MATRIX.copd && MATRIX.copd.langs.en; if (!L || !L.links) return;
+    const U = 'https://www.youtube.com/watch?v=4zPHpOJSpi8';
+    const act = toLinkArray(L.links.activity).filter(x => !/4zPHpOJSpi8/.test(x.url||''));
+    L.links.activity = [{ url:U, label:'COPD & Benefits of Physical Activity' }].concat(act);
+  })();
+  (function(){
+    const N = ' \u2699 (elija el audio en espa\u00f1ol)';
+    const M = [[/T1G9Rl65M-Q/, 'Comprender la EPOC' + N], [/9-ErVE--vjM/, 'Manejo y tratamiento de la EPOC' + N], [/NICVVDHQBgs/, 'Diagn\u00f3stico y evaluaci\u00f3n de la EPOC' + N]];
+    const T = u => { const m = M.find(r => r[0].test(u || '')); return m ? m[1] : null; };
+    Object.keys(MATRIX).forEach(function(k){ const L = MATRIX[k] && MATRIX[k].langs && MATRIX[k].langs.es; if (!L || !L.links) return; Object.keys(L.links).forEach(function(c){ L.links[c] = toLinkArray(L.links[c]).map(x => T(x.url) ? Object.assign({}, x, { label:T(x.url) }) : x); }); });
+    (DATA.es.education || []).forEach(function(g){ (g.items || []).forEach(function(i){ if (T(i.url)) i.name = T(i.url); }); });
+  })();
+  (function(){
+    const RX = /OWxE3OioC2Q/; const T = 'Enfermedad pulmonar obstructiva cr\u00f3nica (EPOC): hospitalizaci\u00f3n y prevenci\u00f3n';
+    Object.keys(MATRIX).forEach(function(k){ const L = MATRIX[k] && MATRIX[k].langs && MATRIX[k].langs.es; if (!L || !L.links) return; Object.keys(L.links).forEach(function(c){ const a = toLinkArray(L.links[c]); if (a.some(x => RX.test(x.url||''))) L.links[c] = a.map(x => RX.test(x.url||'') ? Object.assign({}, x, { label:T }) : x); }); });
+    (DATA.es.education || []).forEach(function(g){ (g.items || []).forEach(function(i){ if (RX.test(i.url||'')) i.name = T; }); });
+  })();
+  (function(){
+    const RX = /wWVdvjy5f_g/; const T = 'Enfermedad pulmonar obstructiva cr\u00f3nica (EPOC): s\u00edntomas, causas y tratamientos';
+    Object.keys(MATRIX).forEach(function(k){ const L = MATRIX[k] && MATRIX[k].langs && MATRIX[k].langs.es; if (!L || !L.links) return; Object.keys(L.links).forEach(function(c){ const a = toLinkArray(L.links[c]); if (a.some(x => RX.test(x.url||''))) L.links[c] = a.map(x => RX.test(x.url||'') ? Object.assign({}, x, { label:T }) : x); }); });
+    (DATA.es.education || []).forEach(function(g){ (g.items || []).forEach(function(i){ if (RX.test(i.url||'')) i.name = T; }); });
+  })();
+  (function(){
+    const RX = /pocketmedic\.org\/diabetes-community-language\/spanish/;
+    const L = MATRIX.copd && MATRIX.copd.langs.es; if (!L || !L.links) return;
+    Object.keys(L.links).forEach(function(c){ const a = toLinkArray(L.links[c]); if (a.some(x => RX.test(x.url||''))) L.links[c] = a.filter(x => !RX.test(x.url||'')); });
+  })();
+  (function(){
+    const L = MATRIX.copd && MATRIX.copd.langs.es; if (!L || !L.links) return;
+    const RX = /wolterskluwer\.com\/results\/copd/;
+    const v = toLinkArray(L.links.video); const hit = v.filter(x => RX.test(x.url||'')); if (!hit.length) return;
+    L.links.video = v.filter(x => hit.indexOf(x) < 0);
+    const g = toLinkArray(L.links.general); L.links.general = g.concat(hit.filter(h => !g.some(x => x.url === h.url)));
+  })();
+  (function(){
+    const L = MATRIX.stroke && MATRIX.stroke.langs.es; if (!L || !L.links) return;
+    const p = toLinkArray(L.links.pdf); const it = p.find(x => /Hablemos-Sobre-Ataque-Cerebral-AIT/.test(x.url||'')); if (!it) return;
+    const rest = p.filter(x => x !== it); rest.splice(2, 0, it); L.links.pdf = rest;
+  })();
+  (function(){
+    const L = MATRIX.stroke && MATRIX.stroke.langs.es; if (!L || !L.links) return;
+    const p = toLinkArray(L.links.pdf); const it = p.find(x => /RAPIDO-Toolkit\/RAPIDO-Poster\.pdf/.test(x.url||'')); if (!it) return;
+    L.links.pdf = [it].concat(p.filter(x => x !== it));
+  })();
+  (function(){
+    const RX = /Know-Stroke-Identifique/;
+    Object.keys(MATRIX).forEach(function(k){ const M = MATRIX[k]; if (!M || !M.langs) return; Object.keys(M.langs).forEach(function(c){ const L = M.langs[c]; if (!L || !L.links) return; Object.keys(L.links).forEach(function(cat){ const a = toLinkArray(L.links[cat]); if (a.some(x => RX.test(x.url||''))) L.links[cat] = a.filter(x => !RX.test(x.url||'')); }); }); });
+    Object.keys(DATA).forEach(function(c){ (DATA[c].education || []).forEach(function(g){ if (g.items) g.items = g.items.filter(x => !RX.test(x.url||'')); }); });
+  })();
+  (function(){
+    const L = MATRIX.stroke && MATRIX.stroke.langs.es; if (!L || !L.links) return;
+    const v = toLinkArray(L.links.video); const it = v.find(x => /GMEuofYcyw0/.test(x.url||'')); if (!it) return;
+    const rest = v.filter(x => x !== it); rest.splice(2, 0, it); L.links.video = rest;
+  })();
+  (function(){
+    const RX = /billingsclinicwebsite\/search\/?$/;
+    ['hypertension','stroke','copd'].forEach(function(k){ const L = MATRIX[k] && MATRIX[k].langs && MATRIX[k].langs.es; if (!L || !L.links) return;
+      const v = toLinkArray(L.links.video); const hit = v.filter(x => RX.test(x.url||'')); if (!hit.length) return;
+      L.links.video = v.filter(x => hit.indexOf(x) < 0);
+      const g = toLinkArray(L.links.general); L.links.general = g.concat(hit.filter(h => !g.some(x => x.url === h.url))); });
+  })();
+  (function(){
+    const RX = /reconozca-los-sntomas-de-un-ataque-cerebral/;
+    Object.keys(MATRIX).forEach(function(k){ const L = MATRIX[k] && MATRIX[k].langs && MATRIX[k].langs.es; if (!L || !L.links) return; Object.keys(L.links).forEach(function(c){ const a = toLinkArray(L.links[c]); if (a.some(x => RX.test(x.url||''))) L.links[c] = a.filter(x => !RX.test(x.url||'')); }); });
+  })();
+  (function(){
     const U = 'https://www.youtube.com/playlist?list=PLNJ8sdoHzWlDqSOsGOs-IZZBklv_0oxNp';
     const name = 'Thrive: programa de 12 semanas en l\u00ednea para personas con enfermedad cardiovascular';
     const desc = 'Programa de aprendizaje en l\u00ednea de 12 semanas para ayudar a las personas con enfermedad cardiovascular a tomar acci\u00f3n y cambiar sus h\u00e1bitos.';
@@ -2987,6 +3076,87 @@ function buildTranslatedData(code){
       const mw = DATA.en.education.find(g => g.title === 'Maintaining Well-Being'); if (!mw) return;
       const U = 'https://www.youtube.com/playlist?list=PLTIqSMoyhCNrMc7xnLTJV7zuKsM_yPdH5';
       if (!mw.items.some(i => i.url === U)) mw.items.unshift({ name:'The Community Mental Health Project', desc:'', grp:'Education', meta:'YouTube playlist', url:U });
+    })();
+    (function(){
+      const L = MATRIX.copd && MATRIX.copd.langs.es; if (!L || !L.links) return;
+      const act = toLinkArray(L.links.activity);
+      const j = act.findIndex(x => /6psqtQzXVQA/.test(x.url||''));
+      if (j < 0) return;
+      const it = act.splice(j,1)[0];
+      act.splice(3, 0, it);
+      L.links.activity = act;
+    })();
+    (function(){
+      const L = MATRIX.copd && MATRIX.copd.langs.en; if (!L || !L.links) return;
+      const U = 'https://www.youtube.com/watch?v=pEKFKZiLNaA&list=PLxdDQiAI50j8Kl2NF2KVVnp27gFS3NjX4&index=1';
+      const v = toLinkArray(L.links.video).filter(x => !/pEKFKZiLNaA/.test(x.url||''));
+      let i = v.findIndex(x => /wolterskluwer/.test(x.url||''));
+      if (i < 0) i = v.length;
+      v.splice(i, 0, { url:U, label:'How to use inhalers and nebulizers' });
+      L.links.video = v;
+    })();
+    (function(){
+      const L = MATRIX.copd && MATRIX.copd.langs.es; if (!L || !L.links) return;
+      const U = 'https://healthlibrary.ecuhealth.org/es/node/678';
+      const g = toLinkArray(L.links.general).filter(x => x.url !== U);
+      g.unshift({ url:U, label:'EPOC: Uso del Inhalador Ellipta' });
+      L.links.general = g;
+    })();
+    (function(){
+      const L = MATRIX.hypertension && MATRIX.hypertension.langs.es; if (!L || !L.links) return;
+      const U = 'https://www.cdc.gov/digital-social-media-tools/cdctv/high-blood-pressure-esp/presion-arterial-alta.html';
+      const item = { url:U, label:'CDC \u2014 Lo que necesitas saber acerca de la presi\u00f3n arterial alta (video, 1:05, en espa\u00f1ol)' };
+      const v = toLinkArray(L.links.video).filter(x => x.url !== U);
+      v.splice(Math.min(1, v.length), 0, item);
+      L.links.video = v;
+    })();
+    (function(){
+      const U = 'https://www.youtube.com/watch?v=jyzjgIXTKzE';
+      ['en','es','hi'].forEach(function(c){
+        const L = MATRIX.hypertension && MATRIX.hypertension.langs[c]; if (!L || !L.links) return;
+        const v = toLinkArray(L.links.video).filter(x => !/jyzjgIXTKzE/.test(x.url||''));
+        v.push({ url:U, label:'Tips for Taking Blood Pressure Medicines As Directed' });
+        L.links.video = v;
+      });
+    })();
+    (function(){
+      const U = 'https://www.youtube.com/watch?v=XbLmIoyDJuE&list=PLvrp9iOILTQb8voCQbHwApG5EO5hwp_gh&index=3';
+      const T = {
+        en:'Treating Hypertension (video in Spanish) \u00b7 \u2699 Settings (gear icon) \u2192 Subtitles/CC \u2192 Auto-translate \u2192 English',
+        hi:'\u0909\u091a\u094d\u091a \u0930\u0915\u094d\u0924\u091a\u093e\u092a \u0915\u093e \u0909\u092a\u091a\u093e\u0930 (\u0938\u094d\u092a\u0947\u0928\u093f\u0936 \u092e\u0947\u0902 \u0935\u0940\u0921\u093f\u092f\u094b) \u00b7 \u2699 \u0938\u0947\u091f\u093f\u0902\u0917\u094d\u0938 (\u0917\u093f\u092f\u0930 \u0906\u0907\u0915\u0928) \u2192 \u0938\u092c\u091f\u093e\u0907\u091f\u0932/CC \u2192 \u0911\u091f\u094b-\u091f\u094d\u0930\u093e\u0902\u0938\u0932\u0947\u091f \u2192 \u0939\u093f\u0928\u094d\u0926\u0940' };
+      ['en','hi'].forEach(function(c){
+        const L = MATRIX.hypertension && MATRIX.hypertension.langs[c]; if (!L || !L.links) return;
+        const v = toLinkArray(L.links.video).filter(x => !/XbLmIoyDJuE/.test(x.url||''));
+        v.push({ url:U, label:T[c] });
+        L.links.video = v;
+      });
+    })();
+    (function(){
+      const U = 'https://www.youtube.com/watch?v=ZMo_Xi85KNE';
+      const T = { en:'What is diabetes?', es:'\u00bfQu\u00e9 es la diabetes? \u2699 (elija el audio en espa\u00f1ol)' };
+      ['en','es'].forEach(function(c){
+        const L = MATRIX.diabetes && MATRIX.diabetes.langs[c]; if (!L || !L.links) return;
+        const v = toLinkArray(L.links.video).filter(x => !/ZMo_Xi85KNE/.test(x.url||''));
+        v.unshift({ url:U, label:T[c] });
+        L.links.video = v;
+      });
+    })();
+    (function(){
+      const L = MATRIX.hypertension && MATRIX.hypertension.langs.es; if (!L || !L.links) return;
+      let v = toLinkArray(L.links.video);
+      v = v.map(x => /TZ1AWmsQ1xo/.test(x.url||'') ? Object.assign({}, x, { label:'Presi\u00f3n arterial' }) : x);
+      const U = 'https://www.youtube.com/watch?v=jyzjgIXTKzE';
+      v = v.filter(x => !/jyzjgIXTKzE/.test(x.url||''));
+      v.splice(Math.min(1, v.length), 0, { url:U, label:'Consejos para tomar los medicamentos para la presi\u00f3n arterial seg\u00fan las indicaciones' });
+      L.links.video = v;
+    })();
+    (function(){
+      const L = MATRIX.hypertension && MATRIX.hypertension.langs.es; if (!L || !L.links) return;
+      const RX = /globalhypertensionathopkins\.org\/es\/videos/;
+      let hit = null;
+      Object.keys(L.links).forEach(function(c){ const a = toLinkArray(L.links[c]); const f = a.find(x => RX.test(x.url||'')); if (f) { hit = hit || f; L.links[c] = a.filter(x => !RX.test(x.url||'')); } });
+      if (!hit) hit = { url:'https://globalhypertensionathopkins.org/es/videos', label:'Global Hypertension at Hopkins \u2014 Videos educativos sobre la hipertensi\u00f3n (en espa\u00f1ol)' };
+      L.links.video = [hit].concat(toLinkArray(L.links.video));
     })();
   if (sub) sub.items.push({ name:'Stopping Smoking (Chest Heart & Stroke Scotland)', desc:'Plain-English guide to quitting smoking. Source: Scotland (UK).', meta:'chss.org.uk/resources-hub/stopping-smoking/' });
 })();
