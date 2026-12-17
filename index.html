@@ -341,7 +341,46 @@
       <p id="hero-desc-medical">Help applying for Medi-Cal and other California benefits — no insurance, ID, or immigration documentation required to get help applying.</p>
     </div>
     <div class="hero-image">
-      <div class="hero-image-label">[ photo: enrollment help at a FairCare health fair ]</div>
+      <svg viewBox="0 0 640 400" role="img" aria-label="Illustration: a helper guiding a person through a Medi-Cal application form at a table" style="position:absolute;inset:0;width:100%;height:100%;">
+        <rect x="0" y="0" width="640" height="400" fill="#FBEBD6"/>
+        <rect x="0" y="300" width="640" height="100" fill="#F1D3AC"/>
+        <!-- window -->
+        <rect x="470" y="40" width="120" height="110" rx="6" fill="#E8F3F6" stroke="#fff" stroke-width="6"/>
+        <line x1="530" y1="40" x2="530" y2="150" stroke="#fff" stroke-width="4"/>
+        <line x1="470" y1="95" x2="590" y2="95" stroke="#fff" stroke-width="4"/>
+        <!-- plant -->
+        <rect x="52" y="262" width="34" height="40" rx="4" fill="#C97A2B"/>
+        <path d="M69 262 C40 230 46 200 62 190 C60 215 72 225 69 262Z" fill="#2E7D5B"/>
+        <path d="M69 262 C98 235 96 205 80 195 C82 220 70 228 69 262Z" fill="#3E9A71"/>
+        <!-- table -->
+        <rect x="90" y="300" width="460" height="16" rx="6" fill="#14313D"/>
+        <rect x="130" y="316" width="14" height="70" fill="#14313D"/>
+        <rect x="496" y="316" width="14" height="70" fill="#14313D"/>
+        <!-- form on table -->
+        <rect x="270" y="278" width="110" height="26" rx="3" fill="#fff" stroke="#cfd8dc"/>
+        <rect x="282" y="285" width="60" height="3" fill="#9fb3bb"/><rect x="282" y="292" width="80" height="3" fill="#9fb3bb"/>
+        <!-- left person (patient, seated) -->
+        <path d="M150 300 L150 235 Q150 205 185 205 L215 205 Q250 205 250 235 L250 300Z" fill="#2E7D5B"/>
+        <circle cx="200" cy="165" r="30" fill="#8D5A3B"/>
+        <path d="M170 160 Q172 128 202 128 Q232 128 230 160 Q216 142 170 160Z" fill="#2B1B14"/>
+        <circle cx="190" cy="168" r="2.5" fill="#2B1B14"/><circle cx="210" cy="168" r="2.5" fill="#2B1B14"/>
+        <path d="M192 180 Q200 187 208 180" stroke="#2B1B14" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M232 250 L300 282" stroke="#8D5A3B" stroke-width="16" stroke-linecap="round"/>
+        <!-- pen -->
+        <line x1="300" y1="284" x2="318" y2="272" stroke="#14313D" stroke-width="4" stroke-linecap="round"/>
+        <!-- right person (helper) -->
+        <path d="M390 300 L390 235 Q390 205 425 205 L455 205 Q490 205 490 235 L490 300Z" fill="#14313D"/>
+        <path d="M425 205 L440 238 L455 205Z" fill="#fff"/>
+        <path d="M418 214 L432 300" stroke="#C97A2B" stroke-width="4"/>
+        <rect x="424" y="262" width="26" height="18" rx="3" fill="#fff"/><rect x="429" y="267" width="16" height="3" fill="#C97A2B"/>
+        <circle cx="440" cy="165" r="30" fill="#E5B58F"/>
+        <path d="M408 168 Q404 124 440 124 Q482 126 472 172 Q470 148 440 146 Q420 146 408 168Z" fill="#5A3A22"/>
+        <circle cx="430" cy="168" r="2.5" fill="#2B1B14"/><circle cx="450" cy="168" r="2.5" fill="#2B1B14"/>
+        <path d="M432 180 Q440 187 448 180" stroke="#2B1B14" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M398 250 L340 270" stroke="#E5B58F" stroke-width="16" stroke-linecap="round"/>
+        <!-- heart badge -->
+        <path d="M320 120 C320 108 335 104 340 115 C345 104 360 108 360 120 C360 134 340 146 340 146 C340 146 320 134 320 120Z" fill="#fff" opacity=".9"/>
+      </svg>
     </div>
   </div>
 
@@ -3157,6 +3196,48 @@ function buildTranslatedData(code){
       Object.keys(L.links).forEach(function(c){ const a = toLinkArray(L.links[c]); const f = a.find(x => RX.test(x.url||'')); if (f) { hit = hit || f; L.links[c] = a.filter(x => !RX.test(x.url||'')); } });
       if (!hit) hit = { url:'https://globalhypertensionathopkins.org/es/videos', label:'Global Hypertension at Hopkins \u2014 Videos educativos sobre la hipertensi\u00f3n (en espa\u00f1ol)' };
       L.links.video = [hit].concat(toLinkArray(L.links.video));
+    })();
+    (function(){
+      const L = MATRIX.hypertension && MATRIX.hypertension.langs.es; if (!L || !L.links) return;
+      const v = toLinkArray(L.links.video);
+      const j = v.findIndex(x => /TZ1AWmsQ1xo/.test(x.url||''));
+      if (j < 0) return;
+      const it = v.splice(j,1)[0];
+      v.splice(Math.min(6, v.length), 0, it);
+      L.links.video = v;
+    })();
+    (function(){
+      const L = MATRIX.hypertension && MATRIX.hypertension.langs.es; if (!L || !L.links) return;
+      const RX = /cdctv\/high-blood-pressure-esp\/presion-arterial-alta/;
+      Object.keys(L.links).forEach(function(c){ const a = toLinkArray(L.links[c]); if (a.some(x => RX.test(x.url||''))) L.links[c] = a.filter(x => !RX.test(x.url||'')); });
+    })();
+    (function(){
+      const L = MATRIX.copd && MATRIX.copd.langs.es; if (!L || !L.links) return;
+      const U = 'https://www.youtube.com/watch?v=wWVdvjy5f_g&list=PLuhZ6_ONjgIlvbPxu5Tzr77EEqI8H3lhh&index=89&t=114s';
+      const v = toLinkArray(L.links.video);
+      const j = v.findIndex(x => /wWVdvjy5f_g/.test(x.url||''));
+      const base = j >= 0 ? v.splice(j,1)[0] : {};
+      v.splice(Math.min(2, v.length), 0, Object.assign({}, base, { url:U, label:'Enfermedad pulmonar obstructiva cr\u00f3nica (EPOC): s\u00edntomas, causas y tratamientos' }));
+      L.links.video = v;
+    })();
+    (function(){
+      const L = MATRIX.copd && MATRIX.copd.langs.es; if (!L || !L.links) return;
+      const U = 'https://www.youtube.com/watch?v=OWxE3OioC2Q&list=PLuhZ6_ONjgIlvbPxu5Tzr77EEqI8H3lhh&index=90';
+      const v = toLinkArray(L.links.video);
+      const j = v.findIndex(x => /OWxE3OioC2Q/.test(x.url||''));
+      const base = j >= 0 ? v.splice(j,1)[0] : {};
+      const i = v.findIndex(x => /wWVdvjy5f_g/.test(x.url||''));
+      v.splice(i >= 0 ? i + 1 : v.length, 0, Object.assign({}, base, { url:U, label:'Enfermedad pulmonar obstructiva cr\u00f3nica (EPOC): hospitalizaci\u00f3n y prevenci\u00f3n' }));
+      const w = v.findIndex(x => /wWVdvjy5f_g/.test(x.url||''));
+      if (w >= 0 && w < 2) { const two = v.splice(w, 2); const at = Math.min(2, v.length); v.splice(at, 0, two[0], two[1]); }
+      L.links.video = v;
+    })();
+    (function(){
+      const g = (DATA.es.education || [])[1]; if (!g || !g.items) return;
+      const U = 'https://www.youtube.com/playlist?list=PLuhZ6_ONjgIlvbPxu5Tzr77EEqI8H3lhh';
+      const it = g.items.find(x => /PLuhZ6_ONjgIlvbPxu5Tzr77EEqI8H3lhh/.test(x.url||''));
+      if (it) { it.name = 'Centro de Educaci\u00f3n para la Salud de Stanford'; it.desc = 'Lista de reproducci\u00f3n de videos de educaci\u00f3n general sobre la salud.'; }
+      else g.items.push({ name:'Centro de Educaci\u00f3n para la Salud de Stanford', desc:'Lista de reproducci\u00f3n de videos de educaci\u00f3n general sobre la salud.', meta:'YouTube video', url:U });
     })();
   if (sub) sub.items.push({ name:'Stopping Smoking (Chest Heart & Stroke Scotland)', desc:'Plain-English guide to quitting smoking. Source: Scotland (UK).', meta:'chss.org.uk/resources-hub/stopping-smoking/' });
 })();
