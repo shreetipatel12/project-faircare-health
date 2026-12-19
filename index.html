@@ -269,7 +269,6 @@
 </head>
 <body>
 
-<div class="spec-banner">DESIGN SPEC — for developer handoff, not a live site. Content shown is drawn from the FairCare resource guide; wire real data + full translations before launch.</div>
 
 <div class="utility-bar">
   <div class="utility-inner">
@@ -3239,6 +3238,18 @@ function buildTranslatedData(code){
       if (it) { it.name = 'Centro de Educaci\u00f3n para la Salud de Stanford'; it.desc = 'Lista de reproducci\u00f3n de videos de educaci\u00f3n general sobre la salud.'; }
       if (it) { g.items.splice(g.items.indexOf(it),1); g.items.unshift(it); }
       else g.items.push({ name:'Centro de Educaci\u00f3n para la Salud de Stanford', desc:'Lista de reproducci\u00f3n de videos de educaci\u00f3n general sobre la salud.', meta:'YouTube video', url:U });
+    })();
+    (function(){
+      const L = MATRIX.copd && MATRIX.copd.langs.es; if (!L || !L.links) return;
+      let v = toLinkArray(L.links.video);
+      const a = v.filter(x => /wWVdvjy5f_g/.test(x.url||'')), b = v.filter(x => /OWxE3OioC2Q/.test(x.url||''));
+      if (!a.length || !b.length) return;
+      L.links.video = a.concat(b, v.filter(x => !/wWVdvjy5f_g|OWxE3OioC2Q/.test(x.url||'')));
+    })();
+    (function(){
+      const L = MATRIX.copd && MATRIX.copd.langs.es; if (!L || !L.links) return;
+      const RX = /^https?:\/\/(www\.)?copdfoundation\.org\/?$/i;
+      Object.keys(L.links).forEach(function(c){ const a = toLinkArray(L.links[c]); if (a.some(x => RX.test(x.url||''))) L.links[c] = a.filter(x => !RX.test(x.url||'')); });
     })();
   if (sub) sub.items.push({ name:'Stopping Smoking (Chest Heart & Stroke Scotland)', desc:'Plain-English guide to quitting smoking. Source: Scotland (UK).', meta:'chss.org.uk/resources-hub/stopping-smoking/' });
 })();
