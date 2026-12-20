@@ -3304,7 +3304,7 @@ function buildTranslatedData(code){
         'bp-wallet-card-es':'Mi tarjeta de presi\u00f3n arterial para la billetera (PDF) \u2014 NHLBI',
         'heart-basics-es':'Informaci\u00f3n b\u00e1sica sobre el coraz\u00f3n: lo que hay que saber para mantener su coraz\u00f3n sano (PDF)',
         'women-hbp-es':'Las mujeres y la presi\u00f3n arterial alta (PDF) \u2014 The Heart Truth (NHLBI)' };
-      const htn = ['heart-tips-es','bp-wallet-card-es','women-hbp-es'];
+      const htn = ['heart-tips-es','bp-wallet-card-es','women-hbp-es','heart-basics-es'];
       const hf = ['heart-tips-es','heart-attack-feels-es','heart-basics-es'];
       const L = MATRIX.hypertension && MATRIX.hypertension.langs.es;
       if (L && L.links) {
@@ -3329,6 +3329,12 @@ function buildTranslatedData(code){
       const U = 'https://www.youtube.com/watch?v=2qcyA7EoPDw';
       g.items = g.items.filter(i => !/2qcyA7EoPDw/.test(i.url||''));
       g.items.unshift({ name:'La Iniciativa Latina: reducir las disparidades en la detecci\u00f3n del c\u00e1ncer de mama', desc:'', meta:'YouTube video', url:U });
+    })();
+    (function(){
+      const g = (DATA.es.education || [])[0]; if (!g || !g.items) return;
+      const U = 'https://www.youtube.com/watch?v=eDHCcvlJPAw';
+      g.items = g.items.filter(i => !/eDHCcvlJPAw/.test(i.url||''));
+      g.items.unshift({ name:'Qu\u00e9 esperar de una mamograf\u00eda de detecci\u00f3n: educaci\u00f3n para pacientes', desc:'', meta:'YouTube video', url:U });
     })();
   if (sub) sub.items.push({ name:'Stopping Smoking (Chest Heart & Stroke Scotland)', desc:'Plain-English guide to quitting smoking. Source: Scotland (UK).', meta:'chss.org.uk/resources-hub/stopping-smoking/' });
 })();
