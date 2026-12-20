@@ -3336,6 +3336,17 @@ function buildTranslatedData(code){
       g.items = g.items.filter(i => !/eDHCcvlJPAw/.test(i.url||''));
       g.items.unshift({ name:'Qu\u00e9 esperar de una mamograf\u00eda de detecci\u00f3n: educaci\u00f3n para pacientes', desc:'', meta:'YouTube video', url:U });
     })();
+    (function(){
+      const L = MATRIX.hypertension && MATRIX.hypertension.langs.es; if (!L || !L.links) return;
+      const U = '#embedded-pdf-heart-tips-es';
+      const r = toLinkArray(L.links.recipes).filter(x => x.url !== U);
+      r.unshift({ url:U, label:'Ponga su coraz\u00f3n en ser activo y comer saludable (PDF) \u2014 NHLBI' });
+      L.links.recipes = r;
+    })();
+    (function(){
+      const L = MATRIX.hypertension && MATRIX.hypertension.langs.es; if (!L || !L.links) return;
+      L.links.pdf = toLinkArray(L.links.pdf).filter(x => x.url !== '#embedded-pdf-heart-tips-es');
+    })();
   if (sub) sub.items.push({ name:'Stopping Smoking (Chest Heart & Stroke Scotland)', desc:'Plain-English guide to quitting smoking. Source: Scotland (UK).', meta:'chss.org.uk/resources-hub/stopping-smoking/' });
 })();
 
