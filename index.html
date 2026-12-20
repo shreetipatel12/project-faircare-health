@@ -3628,6 +3628,36 @@ document.querySelectorAll('.lang-option').forEach(opt => {
     applyLanguage(saved, opt.dataset.native || opt.textContent);
   } else { applyLanguage('en', 'English'); }
 })();
+/* Privacy-friendly analytics (GoatCounter): counts only; no cookies, no personal data. Runs only on the live site. */
+(function(){
+  var h = location.hostname;
+  if (!/(^|\.)faircarehealth\.org$/.test(h) && !/\.github\.io$/.test(h)) return;
+  var sc = document.createElement('script');
+  sc.async = true;
+  sc.setAttribute('data-goatcounter', 'https://faircarehealth.goatcounter.com/count');
+  sc.src = '//gc.zgo.at/count.js';
+  document.head.appendChild(sc);
+  function ev(path, title){
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: title || path, event: true }); } catch (e) {}
+  }
+  function clean(t){ return (t || '').replace(/\s+/g, ' ').trim().slice(0, 90); }
+  document.addEventListener('click', function(e){
+    var t = e.target; if (!t || !t.closest) return;
+    var a = t.closest('a[href]');
+    if (a) {
+      var href = a.getAttribute('href') || '';
+      var kind = /^tel:/.test(href) ? 'call' : (/^#embedded-pdf/.test(href) ? 'pdf' : 'link');
+      ev(kind + '/' + currentLang + '/' + clean(a.textContent), href.slice(0, 200));
+      return;
+    }
+    var lo = t.closest('.lang-option');
+    if (lo) { ev('language/' + lo.dataset.lang, 'Language: ' + lo.dataset.lang); return; }
+    var hb = t.closest('.home-box');
+    if (hb) { ev('section/' + currentLang + '/' + hb.dataset.target, 'Section: ' + hb.dataset.target); return; }
+    var tile = t.closest('.tile');
+    if (tile) { var tt = tile.querySelector('.tile-title'); ev('topic/' + currentLang + '/' + clean(tt && tt.textContent), 'Topic'); }
+  }, true);
+})();
 </script>
 </body>
 </html>
