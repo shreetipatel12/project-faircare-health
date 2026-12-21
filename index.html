@@ -109,14 +109,28 @@
   .wordmark{font-size:28px;}
   .wordmark span{color:var(--teal-dark);}
   .wordmark .hl{color:var(--gold);}
-  .who-we-are{margin-top:28px; padding:18px 22px; background:#fff; border:1px solid #E3DCCB; border-inline-start:6px solid var(--gold); border-radius:10px; max-width:720px;}
-  .who-we-are h3{margin:0 0 6px; font-size:20px; color:var(--navy,#14313D);}
+  .who-we-are-old{margin-top:24px; padding:10px 18px; background:#fff; border:1px solid #E3DCCB; border-inline-start:6px solid var(--gold); border-radius:10px; max-width:720px;}
+  .who-we-are summary{cursor:pointer; font-size:17px; font-weight:600; color:var(--navy,#14313D); padding:4px 0;}
+  .who-we-are summary:focus-visible{outline:3px solid var(--gold); outline-offset:2px;}
+  .who-we-are[open] summary{margin-bottom:6px;}
   .who-we-are p{margin:4px 0; font-size:15px; line-height:1.5;}
+  .collab-list{margin:6px 0 4px; padding-inline-start:22px; columns:2; column-gap:28px; font-size:15px; line-height:1.6;}
+  .collab-list li{break-inside:avoid;}
+  .collab-note{font-size:13px !important; color:var(--ink-muted);}
+  @media (max-width:560px){ .collab-list{columns:1;} }
   .site-notices{max-width:1100px; margin:40px auto 28px; padding:16px 20px 0; border-top:1px solid #E3DCCB; color:var(--ink-muted); font-size:14px; line-height:1.55;}
   .site-notices .sn-short{margin:0 0 8px; font-weight:600; color:var(--ink);}
   .site-notices summary{cursor:pointer; color:var(--navy); font-weight:600;}
   .site-notices summary:focus-visible{outline:3px solid var(--gold); outline-offset:2px;}
   .site-notices #sn-body p{margin:8px 0;}
+.sn-tabs{display:flex; flex-wrap:wrap; gap:6px 22px; margin:2px 0 4px;}
+.sn-tab{background:none; border:0; padding:6px 0; font:inherit; font-weight:600; color:var(--navy); cursor:pointer; border-bottom:2px solid transparent;}
+.sn-tab:hover{border-bottom-color:var(--gold);}
+.sn-tab[aria-expanded="true"]{border-bottom-color:var(--gold);}
+.sn-tab:focus-visible{outline:3px solid var(--gold); outline-offset:2px;}
+.sn-panel{margin:8px 0 6px; padding:6px 0;}
+.sn-panel[hidden]{display:none;}
+.sn-panel p{margin:4px 0; font-size:15px; line-height:1.5; color:var(--ink);}
   .tagline{
     font-family:'Public Sans',sans-serif; color:var(--ink-muted);
     font-size:15px; max-width:360px; text-align:right;
@@ -337,14 +351,6 @@
       <span class="home-box-cta" id="home-box-cta-education">Open &rarr;</span>
     </button>
   </div>
-  <div class="who-we-are" id="who-we-are">
-    <h3 id="who-h">Who we are</h3>
-    <p id="who-p">FairCare Health is a student initiative to bring equity to health care.</p>
-    <p class="who-role"><strong id="who-r">President and Creator</strong>: <bdi>Ashima J Sharma</bdi></p>
-    <p><strong id="who-c">Cofounders</strong>: <bdi>Akshay Sharma &amp; Sophie Martin</bdi></p>
-    <p><strong id="who-b">Board</strong>: <bdi>Rudo Benjamin, MD; Monisha Vasa, MD; Jennifer Chan, MD; Sanjiv Patel, MD</bdi></p>
-    <p><strong id="who-v">Volunteers</strong>: <bdi>Sabrina Cooley, MD</bdi></p>
-  </div>
 </section>
 
 <!-- ================= TAB 1: Medi-Cal & Health Assistance ================= -->
@@ -439,10 +445,37 @@
   </div>
 </section>
 
-<footer class="site-notices" id="site-notices" aria-label="Notices">
+<footer class="site-notices" id="site-notices" aria-label="About and notices">
   <p class="sn-short" id="sn-short">This site gives general information, not medical advice. Emergency: call 911. Crisis: call or text 988.</p>
-  <details class="sn-more"><summary id="sn-sum">Important notices</summary><div id="sn-body"></div></details>
+  <div class="sn-tabs" role="group" aria-label="About and notices">
+    <button type="button" class="sn-tab" data-panel="sn-p-who" aria-expanded="false" aria-controls="sn-p-who" id="who-h">Who we are</button>
+    <button type="button" class="sn-tab" data-panel="sn-p-collab" aria-expanded="false" aria-controls="sn-p-collab" id="collab-h">Our collaborators</button>
+    <button type="button" class="sn-tab" data-panel="sn-p-notices" aria-expanded="false" aria-controls="sn-p-notices" id="sn-sum">Important notices</button>
+  </div>
+  <div class="sn-panel" id="sn-p-who" hidden>
+    <p id="who-p">FairCare Health is a student initiative to bring equity to health care.</p>
+    <p class="who-role"><strong id="who-r">President and Creator</strong>: <bdi>Ashima J Sharma</bdi></p>
+    <p><strong id="who-c">Cofounders</strong>: <bdi>Akshay Sharma &amp; Sophie Martin</bdi></p>
+    <p><strong id="who-b">Board</strong>: <bdi>Rudo Benjamin, MD; Monisha Vasa, MD; Jennifer Chan, MD; Sanjiv Patel, MD</bdi></p>
+    <p><strong id="who-v">Volunteers</strong>: <bdi>Sabrina Cooley, MD</bdi></p>
+  </div>
+  <div class="sn-panel" id="sn-p-collab" hidden>
+    <p id="collab-p">Organizations that have worked with us at our community health fairs.</p>
+    <ul class="collab-list"><li><bdi>Sabil US</bdi></li><li><bdi>CHI-OC</bdi></li><li><bdi>Alinea Mobile Mammography</bdi></li><li><bdi>Western Dental</bdi></li><li><bdi>Quest Diagnostics</bdi></li><li><bdi>CalOptima Health</bdi></li><li><bdi>Celebrating Life Community Health Center</bdi></li><li><bdi>AltaMed</bdi></li><li><bdi>Exact Sciences</bdi></li><li><bdi>Saahas</bdi></li><li><bdi>Delhi Center</bdi></li><li><bdi>Dragon Kim Foundation</bdi></li></ul>
+    <p class="collab-note" id="collab-n">Being listed does not mean an organization reviews or endorses this website.</p>
+  </div>
+  <div class="sn-panel" id="sn-p-notices" hidden><div id="sn-body"></div></div>
 </footer>
+<script>
+document.addEventListener('click',function(e){
+  var t=e.target.closest&&e.target.closest('.sn-tab'); if(!t) return;
+  var open=t.getAttribute('aria-expanded')==='true';
+  document.querySelectorAll('.sn-tab').forEach(function(b){
+    var on=(b===t)&&!open; b.setAttribute('aria-expanded',on?'true':'false');
+    document.getElementById(b.dataset.panel).hidden=!on;
+  });
+});
+</script>
 
 <script>
 /* ---------------- content model ----------------
@@ -3845,6 +3878,25 @@ var NOTICE = {
         p.appendChild(st); p.appendChild(sp); b.appendChild(p);
       });
     }
+  };
+})();
+var COLLAB = {
+  en:["Our collaborators","Organizations that have worked with us at our community health fairs.","Being listed does not mean an organization reviews or endorses this website."],
+  es:["Nuestros colaboradores","Organizaciones que han trabajado con nosotros en nuestras ferias de salud comunitarias.","Aparecer en esta lista no significa que una organización revise o respalde este sitio web."],
+  zh:["我们的合作伙伴","在我们的社区健康博览会上与我们合作的机构。","列入名单并不表示该机构审核或认可本网站。"],
+  vi:["Các đối tác của chúng tôi","Các tổ chức đã cùng làm việc với chúng tôi tại các hội chợ sức khỏe cộng đồng.","Việc được liệt kê không có nghĩa là tổ chức đó xem xét hoặc xác nhận trang web này."],
+  ko:["함께하는 협력 기관","지역사회 건강 박람회에서 저희와 함께 일한 기관입니다.","명단에 포함되었다고 해서 해당 기관이 이 웹사이트를 검토하거나 보증한다는 뜻은 아닙니다."],
+  tl:["Aming mga katuwang","Mga organisasyong nakasama namin sa aming mga community health fair.","Ang pagkakalista ay hindi nangangahulugang sinusuri o inieendorso ng organisasyon ang website na ito."],
+  ar:["شركاؤنا","منظمات عملت معنا في معارضنا الصحية المجتمعية.","إدراج اسم المنظمة لا يعني أنها تراجع هذا الموقع أو تؤيده."],
+  hi:["हमारे सहयोगी","वे संगठन जिन्होंने हमारे सामुदायिक स्वास्थ्य मेलों में हमारे साथ काम किया।","सूची में नाम होने का मतलब यह नहीं कि संगठन इस वेबसाइट की समीक्षा या समर्थन करता है।"],
+  gu:["અમારા સહયોગીઓ","જે સંસ્થાઓએ અમારા સામુદાયિક આરોગ્ય મેળાઓમાં અમારી સાથે કામ કર્યું.","યાદીમાં નામ હોવાનો અર્થ એ નથી કે સંસ્થા આ વેબસાઇટની સમીક્ષા કરે છે કે તેને સમર્થન આપે છે."]
+};
+(function(){
+  var orig3 = applyLanguage;
+  applyLanguage = function(code, name){
+    orig3(code, name);
+    var c = COLLAB[code] || COLLAB.en;
+    ['h','p','n'].forEach(function(k, i){ var e = document.getElementById('collab-' + k); if (e) e.textContent = c[i]; });
   };
 })();
 (function(){
