@@ -109,6 +109,14 @@
   .wordmark{font-size:28px;}
   .wordmark span{color:var(--teal-dark);}
   .wordmark .hl{color:var(--gold);}
+  .who-we-are{margin-top:28px; padding:18px 22px; background:#fff; border:1px solid #E3DCCB; border-inline-start:6px solid var(--gold); border-radius:10px; max-width:720px;}
+  .who-we-are h3{margin:0 0 6px; font-size:20px; color:var(--navy,#14313D);}
+  .who-we-are p{margin:4px 0; font-size:15px; line-height:1.5;}
+  .site-notices{max-width:1100px; margin:40px auto 28px; padding:16px 20px 0; border-top:1px solid #E3DCCB; color:var(--ink-muted); font-size:14px; line-height:1.55;}
+  .site-notices .sn-short{margin:0 0 8px; font-weight:600; color:var(--ink);}
+  .site-notices summary{cursor:pointer; color:var(--navy); font-weight:600;}
+  .site-notices summary:focus-visible{outline:3px solid var(--gold); outline-offset:2px;}
+  .site-notices #sn-body p{margin:8px 0;}
   .tagline{
     font-family:'Public Sans',sans-serif; color:var(--ink-muted);
     font-size:15px; max-width:360px; text-align:right;
@@ -329,6 +337,14 @@
       <span class="home-box-cta" id="home-box-cta-education">Open &rarr;</span>
     </button>
   </div>
+  <div class="who-we-are" id="who-we-are">
+    <h3 id="who-h">Who we are</h3>
+    <p id="who-p">FairCare Health is a student initiative to bring equity to health care.</p>
+    <p class="who-role"><strong id="who-r">President and Creator</strong>: <bdi>Ashima J Sharma</bdi></p>
+    <p><strong id="who-c">Cofounders</strong>: <bdi>Akshay Sharma &amp; Sophie Martin</bdi></p>
+    <p><strong id="who-b">Board</strong>: <bdi>Rudo Benjamin, MD; Monisha Vasa, MD; Jennifer Chan, MD; Sanjiv Patel, MD</bdi></p>
+    <p><strong id="who-v">Volunteers</strong>: <bdi>Sabrina Cooley, MD</bdi></p>
+  </div>
 </section>
 
 <!-- ================= TAB 1: Medi-Cal & Health Assistance ================= -->
@@ -422,6 +438,11 @@
     </div>
   </div>
 </section>
+
+<footer class="site-notices" id="site-notices" aria-label="Notices">
+  <p class="sn-short" id="sn-short">This site gives general information, not medical advice. Emergency: call 911. Crisis: call or text 988.</p>
+  <details class="sn-more"><summary id="sn-sum">Important notices</summary><div id="sn-body"></div></details>
+</footer>
 
 <script>
 /* ---------------- content model ----------------
@@ -3715,6 +3736,117 @@ document.querySelectorAll('.lang-option').forEach(opt => {
     closeLangMenu();
   });
 });
+var WHO = {
+  en:['Who we are','FairCare Health is a student initiative to bring equity to health care.','President and Creator','Cofounders','Board','Volunteers'],
+  es:['Quiénes somos','FairCare Health es una iniciativa estudiantil para llevar equidad a la atención médica.','Presidencia y creación','Cofundadores','Junta directiva','Voluntarios'],
+  zh:['关于我们','FairCare Health 是一项由学生发起的倡议，旨在促进医疗保健公平。','会长兼创始人','联合创始人','理事会','志愿者'],
+  vi:['Chúng tôi là ai','FairCare Health là một sáng kiến của sinh viên nhằm mang lại sự công bằng trong chăm sóc sức khỏe.','Chủ tịch kiêm người sáng lập','Đồng sáng lập','Hội đồng quản trị','Tình nguyện viên'],
+  ko:['저희는 누구인가요','FairCare Health는 의료 형평성을 실현하기 위한 학생 주도 이니셔티브입니다.','회장 겸 창립자','공동 창립자','이사회','자원봉사자'],
+  tl:['Sino Kami','Ang FairCare Health ay isang inisyatibo ng mga estudyante upang magdala ng pagkakapantay-pantay sa pangangalagang pangkalusugan.','Pangulo at Tagapaglikha','Mga Co-founder','Lupon','Mga Boluntaryo'],
+  ar:['من نحن','FairCare Health مبادرة طلابية تهدف إلى تحقيق العدالة في الرعاية الصحية.','الرئاسة والتأسيس','المؤسسون المشاركون','مجلس الإدارة','المتطوعون'],
+  hi:['हम कौन हैं','FairCare Health स्वास्थ्य सेवा में समानता लाने के लिए छात्रों की एक पहल है।','अध्यक्ष एवं निर्माता','सह-संस्थापक','बोर्ड','स्वयंसेवक'],
+  gu:['અમે કોણ છીએ','FairCare Health આરોગ્ય સંભાળમાં સમાનતા લાવવા માટેની વિદ્યાર્થીઓની એક પહેલ છે.','પ્રમુખ અને સર્જક','સહ-સ્થાપકો','બોર્ડ','સ્વયંસેવકો']
+};
+(function(){
+  var orig = applyLanguage;
+  applyLanguage = function(code, name){
+    orig(code, name);
+    var w = WHO[code] || WHO.en;
+    var h = document.getElementById('who-h'), p = document.getElementById('who-p'), r = document.getElementById('who-r');
+    if (h) h.textContent = w[0]; if (p) p.textContent = w[1]; if (r) r.textContent = w[2];
+    ['c','b','v'].forEach(function(k, n){ var e = document.getElementById('who-' + k); if (e) e.textContent = w[3 + n]; });
+  };
+})();
+var NOTICE = {
+  en:["This site gives general information, not medical advice. Emergency: call 911. Crisis: call or text 988.","Important notices",[
+    ["Not medical advice","FairCare Health gives general information and directions to services. It does not replace a doctor or other health professional. If you think you have a medical emergency, call 911. If you are in crisis, call or text 988."],
+    ["Outside links and videos","We link to websites, videos and handouts from other organizations. We do not control them, and a link does not mean we agree with everything on that site. Links and information may change."],
+    ["Not an official government site","FairCare Health is a volunteer, student-led project. We are not part of Medi-Cal, CalOptima or any government agency. To apply for benefits or check eligibility, use the official sites and offices linked on our pages."],
+    ["Translations","Some words on this site were translated by computer and are being reviewed by native speakers. If something is unclear, please check with a professional interpreter or the original source."],
+    ["Privacy","We do not ask for your name or health information, and there are no accounts. The site remembers your language choice in your browser. We count visits and clicks anonymously (for example, which language and links are used). We do not sell data."],
+    ["Information may change","Programs, phone numbers, hours and eligibility change often. Please confirm with the organization before you go."]]],
+  es:["Este sitio ofrece información general, no consejo médico. Emergencia: llame al 911. Crisis: llame o envíe un mensaje de texto al 988.","Avisos importantes",[
+    ["No es consejo médico","FairCare Health ofrece información general e indicaciones para encontrar servicios. No reemplaza a un médico ni a otro profesional de la salud. Si cree que tiene una emergencia médica, llame al 911. Si está en crisis, llame o envíe un mensaje de texto al 988."],
+    ["Enlaces y videos de otros sitios","Incluimos enlaces a sitios web, videos y folletos de otras organizaciones. No los controlamos, y un enlace no significa que estemos de acuerdo con todo lo que dice ese sitio. Los enlaces y la información pueden cambiar."],
+    ["No es un sitio oficial del gobierno","FairCare Health es un proyecto voluntario dirigido por estudiantes. No formamos parte de Medi-Cal, CalOptima ni de ninguna agencia del gobierno. Para solicitar beneficios o verificar si califica, use los sitios y oficinas oficiales que aparecen en nuestras páginas."],
+    ["Traducciones","Algunas palabras de este sitio fueron traducidas por computadora y están siendo revisadas por hablantes nativos. Si algo no está claro, consulte con un intérprete profesional o con la fuente original."],
+    ["Privacidad","No pedimos su nombre ni información de salud, y no hay cuentas. El sitio recuerda su idioma en su navegador. Contamos las visitas y los clics de forma anónima (por ejemplo, qué idioma y qué enlaces se usan). No vendemos datos."],
+    ["La información puede cambiar","Los programas, números de teléfono, horarios y requisitos cambian con frecuencia. Confirme con la organización antes de ir."]]],
+  zh:["本网站提供一般信息，不是医疗建议。紧急情况：请拨打 911。心理危机：请拨打或发短信至 988。","重要声明",[
+    ["不是医疗建议","FairCare Health 提供一般信息和寻找服务的指引，不能替代医生或其他医疗专业人员。如果您认为出现医疗紧急情况，请拨打 911。如果您处于危机中，请拨打或发短信至 988。"],
+    ["外部链接和视频","我们提供其他机构的网站、视频和资料链接。这些内容不由我们控制，提供链接并不表示我们认同该网站的所有内容。链接和信息可能会变化。"],
+    ["不是政府官方网站","FairCare Health 是由学生主导的志愿者项目。我们不属于 Medi-Cal、CalOptima 或任何政府机构。如需申请福利或查询是否符合资格，请使用我们页面上链接的官方网站和办公室。"],
+    ["翻译","本网站的部分文字由计算机翻译，正在由母语人士审核。如有不清楚之处，请咨询专业口译员或查看原始来源。"],
+    ["隐私","我们不询问您的姓名或健康信息，也没有账户。本网站会在您的浏览器中记住您选择的语言。我们以匿名方式统计访问和点击次数（例如使用了哪种语言和哪些链接）。我们不出售数据。"],
+    ["信息可能变化","项目、电话号码、办公时间和资格条件经常变化。前往之前，请先向该机构确认。"]]],
+  vi:["Trang web này cung cấp thông tin chung, không phải lời khuyên y tế. Cấp cứu: gọi 911. Khủng hoảng: gọi hoặc nhắn tin 988.","Thông báo quan trọng",[
+    ["Không phải lời khuyên y tế","FairCare Health cung cấp thông tin chung và hướng dẫn tìm dịch vụ. Trang web không thay thế bác sĩ hay chuyên gia y tế khác. Nếu bạn nghĩ mình đang gặp tình huống cấp cứu y tế, hãy gọi 911. Nếu bạn đang trong khủng hoảng, hãy gọi hoặc nhắn tin đến 988."],
+    ["Liên kết và video từ trang khác","Chúng tôi dẫn liên kết đến trang web, video và tài liệu của các tổ chức khác. Chúng tôi không kiểm soát các trang đó, và việc có liên kết không có nghĩa là chúng tôi đồng ý với mọi nội dung. Liên kết và thông tin có thể thay đổi."],
+    ["Không phải trang web chính thức của chính phủ","FairCare Health là một dự án tình nguyện do sinh viên điều hành. Chúng tôi không thuộc Medi-Cal, CalOptima hay bất kỳ cơ quan chính phủ nào. Để nộp đơn xin phúc lợi hoặc kiểm tra điều kiện, hãy dùng các trang web và văn phòng chính thức có liên kết trên trang của chúng tôi."],
+    ["Bản dịch","Một số nội dung trên trang web này được dịch bằng máy và đang được người bản ngữ kiểm tra. Nếu có chỗ chưa rõ, vui lòng hỏi thông dịch viên chuyên nghiệp hoặc xem nguồn gốc."],
+    ["Quyền riêng tư","Chúng tôi không hỏi tên hay thông tin sức khỏe của bạn và không có tài khoản. Trang web ghi nhớ ngôn ngữ bạn chọn trong trình duyệt. Chúng tôi đếm lượt truy cập và lượt nhấp một cách ẩn danh (ví dụ: ngôn ngữ và liên kết nào được dùng). Chúng tôi không bán dữ liệu."],
+    ["Thông tin có thể thay đổi","Chương trình, số điện thoại, giờ làm việc và điều kiện thường thay đổi. Hãy xác nhận với tổ chức trước khi đến."]]],
+  ko:["이 사이트는 일반 정보를 제공하며 의학적 조언이 아닙니다. 응급 상황: 911에 전화하세요. 위기 상황: 988에 전화하거나 문자를 보내세요.","중요 안내",[
+    ["의학적 조언이 아닙니다","FairCare Health는 일반 정보와 서비스 안내를 제공합니다. 의사나 다른 의료 전문가를 대신할 수 없습니다. 응급 상황이라고 생각되면 911에 전화하세요. 위기 상황이라면 988에 전화하거나 문자를 보내세요."],
+    ["외부 링크와 동영상","다른 기관의 웹사이트, 동영상, 자료로 연결되는 링크를 제공합니다. 해당 사이트는 저희가 관리하지 않으며, 링크가 있다고 해서 그 사이트의 모든 내용에 동의한다는 뜻은 아닙니다. 링크와 정보는 바뀔 수 있습니다."],
+    ["공식 정부 사이트가 아닙니다","FairCare Health는 학생들이 이끄는 자원봉사 프로젝트입니다. Medi-Cal, CalOptima 또는 어떤 정부 기관과도 관련이 없습니다. 혜택을 신청하거나 자격을 확인하려면 저희 페이지에 연결된 공식 사이트와 사무소를 이용하세요."],
+    ["번역","이 사이트의 일부 문구는 컴퓨터로 번역되었으며 원어민의 검토를 받고 있습니다. 불분명한 부분이 있으면 전문 통역사나 원문을 확인하세요."],
+    ["개인정보","이름이나 건강 정보를 묻지 않으며 계정도 없습니다. 사이트는 선택한 언어를 브라우저에 기억합니다. 방문과 클릭 수를 익명으로 집계합니다(예: 어떤 언어와 링크를 사용하는지). 데이터를 판매하지 않습니다."],
+    ["정보는 변경될 수 있습니다","프로그램, 전화번호, 운영 시간, 자격 요건은 자주 바뀝니다. 방문하기 전에 해당 기관에 확인하세요."]]],
+  tl:["Nagbibigay ang site na ito ng pangkalahatang impormasyon, hindi payong medikal. Emergency: tumawag sa 911. Krisis: tumawag o mag-text sa 988.","Mahahalagang paunawa",[
+    ["Hindi payong medikal","Nagbibigay ang FairCare Health ng pangkalahatang impormasyon at direksyon papunta sa mga serbisyo. Hindi nito pinapalitan ang doktor o ibang propesyonal sa kalusugan. Kung sa palagay mo ay may medikal na emergency, tumawag sa 911. Kung ikaw ay nasa krisis, tumawag o mag-text sa 988."],
+    ["Mga link at video mula sa ibang site","May mga link kami sa mga website, video at polyeto ng ibang organisasyon. Hindi namin sila kontrolado, at hindi nangangahulugan ang isang link na sang-ayon kami sa lahat ng nasa site na iyon. Maaaring magbago ang mga link at impormasyon."],
+    ["Hindi opisyal na site ng gobyerno","Ang FairCare Health ay isang boluntaryong proyektong pinamumunuan ng mga estudyante. Hindi kami bahagi ng Medi-Cal, CalOptima o anumang ahensya ng gobyerno. Para mag-apply sa mga benepisyo o tingnan kung kwalipikado ka, gamitin ang mga opisyal na site at opisina na naka-link sa aming mga pahina."],
+    ["Mga salin","Ang ilang salita sa site na ito ay isinalin ng computer at sinusuri pa ng mga katutubong tagapagsalita. Kung may hindi malinaw, kumonsulta sa propesyonal na interpreter o sa orihinal na pinagmulan."],
+    ["Privacy","Hindi namin hinihingi ang iyong pangalan o impormasyong pangkalusugan, at walang account. Naaalala ng site ang napili mong wika sa iyong browser. Binibilang namin ang mga pagbisita at pag-click nang hindi nagpapakilala (halimbawa, aling wika at link ang ginagamit). Hindi kami nagbebenta ng datos."],
+    ["Maaaring magbago ang impormasyon","Madalas magbago ang mga programa, numero ng telepono, oras at kwalipikasyon. Pakikumpirma sa organisasyon bago pumunta."]]],
+  ar:["يقدّم هذا الموقع معلومات عامة وليس نصيحة طبية. في الطوارئ: اتصل بـ 911. في الأزمات: اتصل أو أرسل رسالة نصية إلى 988.","إشعارات مهمة",[
+    ["ليس نصيحة طبية","يقدّم FairCare Health معلومات عامة وإرشادات للوصول إلى الخدمات. وهو لا يغني عن الطبيب أو أي مختص صحي آخر. إذا كنت تعتقد أنك في حالة طوارئ طبية، فاتصل بـ 911. وإذا كنت في أزمة، فاتصل أو أرسل رسالة نصية إلى 988."],
+    ["روابط ومقاطع فيديو من مواقع أخرى","نضع روابط لمواقع ومقاطع فيديو ونشرات من منظمات أخرى. نحن لا نتحكم فيها، ووجود الرابط لا يعني أننا نوافق على كل ما في ذلك الموقع. قد تتغير الروابط والمعلومات."],
+    ["ليس موقعًا حكوميًا رسميًا","FairCare Health مشروع تطوعي يقوده طلاب. نحن لسنا جزءًا من Medi-Cal أو CalOptima أو أي جهة حكومية. للتقديم على المزايا أو التحقق من الأهلية، استخدم المواقع والمكاتب الرسمية المرتبطة في صفحاتنا."],
+    ["الترجمة","تُرجمت بعض الكلمات في هذا الموقع بواسطة الحاسوب، وهي قيد المراجعة من متحدثين أصليين. إذا كان شيء ما غير واضح، فاستشر مترجمًا فوريًا محترفًا أو المصدر الأصلي."],
+    ["الخصوصية","لا نطلب اسمك ولا معلوماتك الصحية، ولا توجد حسابات. يتذكر الموقع اللغة التي اخترتها في متصفحك. نحصي الزيارات والنقرات دون الكشف عن هوية أحد (مثلًا، أي لغة وأي روابط تُستخدم). نحن لا نبيع البيانات."],
+    ["قد تتغير المعلومات","تتغير البرامج وأرقام الهاتف وساعات العمل وشروط الأهلية كثيرًا. يرجى التأكد من الجهة قبل الذهاب."]]],
+  hi:["यह साइट सामान्य जानकारी देती है, चिकित्सा सलाह नहीं। आपातकाल: 911 पर कॉल करें। संकट: 988 पर कॉल या टेक्स्ट करें।","महत्वपूर्ण सूचनाएँ",[
+    ["चिकित्सा सलाह नहीं","FairCare Health सामान्य जानकारी और सेवाओं तक पहुँचने के निर्देश देता है। यह डॉक्टर या किसी अन्य स्वास्थ्य पेशेवर की जगह नहीं लेता। यदि आपको लगता है कि यह चिकित्सा आपातकाल है, तो 911 पर कॉल करें। यदि आप संकट में हैं, तो 988 पर कॉल या टेक्स्ट करें।"],
+    ["बाहरी लिंक और वीडियो","हम अन्य संगठनों की वेबसाइटों, वीडियो और पर्चों के लिंक देते हैं। इन पर हमारा नियंत्रण नहीं है, और लिंक का मतलब यह नहीं कि हम उस साइट की हर बात से सहमत हैं। लिंक और जानकारी बदल सकती है।"],
+    ["आधिकारिक सरकारी साइट नहीं","FairCare Health छात्रों द्वारा चलाया जाने वाला एक स्वयंसेवी प्रोजेक्ट है। हम Medi-Cal, CalOptima या किसी सरकारी एजेंसी का हिस्सा नहीं हैं। लाभों के लिए आवेदन करने या पात्रता जाँचने के लिए, हमारे पन्नों पर दिए गए आधिकारिक साइटों और कार्यालयों का उपयोग करें।"],
+    ["अनुवाद","इस साइट के कुछ शब्द कंप्यूटर द्वारा अनुवादित हैं और मूल भाषा बोलने वालों द्वारा जाँचे जा रहे हैं। यदि कुछ स्पष्ट न हो, तो किसी पेशेवर दुभाषिए या मूल स्रोत से पूछें।"],
+    ["गोपनीयता","हम आपका नाम या स्वास्थ्य जानकारी नहीं माँगते, और कोई खाता नहीं है। साइट आपकी चुनी हुई भाषा आपके ब्राउज़र में याद रखती है। हम विज़िट और क्लिक गुमनाम रूप से गिनते हैं (जैसे, कौन-सी भाषा और कौन-से लिंक उपयोग हुए)। हम डेटा नहीं बेचते।"],
+    ["जानकारी बदल सकती है","कार्यक्रम, फ़ोन नंबर, समय और पात्रता अक्सर बदलते हैं। जाने से पहले संगठन से पुष्टि कर लें।"]]],
+  gu:["આ સાઇટ સામાન્ય માહિતી આપે છે, તબીબી સલાહ નહીં. કટોકટી: 911 પર કૉલ કરો. સંકટ: 988 પર કૉલ કે ટેક્સ્ટ કરો.","મહત્વપૂર્ણ સૂચનાઓ",[
+    ["તબીબી સલાહ નથી","FairCare Health સામાન્ય માહિતી અને સેવાઓ સુધી પહોંચવાની દિશા આપે છે. તે ડૉક્ટર કે અન્ય આરોગ્ય નિષ્ણાતનું સ્થાન લેતું નથી. જો તમને લાગે કે તબીબી કટોકટી છે, તો 911 પર કૉલ કરો. જો તમે સંકટમાં હો, તો 988 પર કૉલ કે ટેક્સ્ટ કરો."],
+    ["બહારની લિંક અને વીડિયો","અમે અન્ય સંસ્થાઓની વેબસાઇટ, વીડિયો અને પત્રિકાઓની લિંક આપીએ છીએ. તેના પર અમારું નિયંત્રણ નથી, અને લિંક હોવાનો અર્થ એ નથી કે અમે તે સાઇટની દરેક વાત સાથે સંમત છીએ. લિંક અને માહિતી બદલાઈ શકે છે."],
+    ["સત્તાવાર સરકારી સાઇટ નથી","FairCare Health વિદ્યાર્થીઓ દ્વારા ચલાવાતો સ્વયંસેવી પ્રોજેક્ટ છે. અમે Medi-Cal, CalOptima કે કોઈ સરકારી એજન્સીનો ભાગ નથી. લાભો માટે અરજી કરવા અથવા પાત્રતા તપાસવા, અમારા પાનાં પર આપેલી સત્તાવાર સાઇટ અને કચેરીઓનો ઉપયોગ કરો."],
+    ["અનુવાદ","આ સાઇટના કેટલાક શબ્દોનો અનુવાદ કમ્પ્યુટરે કર્યો છે અને માતૃભાષા બોલનારા તેની સમીક્ષા કરી રહ્યા છે. કંઈ સ્પષ્ટ ન હોય, તો વ્યાવસાયિક દુભાષિયા અથવા મૂળ સ્રોતને પૂછો."],
+    ["ગોપનીયતા","અમે તમારું નામ કે આરોગ્ય માહિતી માગતા નથી, અને કોઈ ખાતું નથી. સાઇટ તમારી પસંદ કરેલી ભાષા તમારા બ્રાઉઝરમાં યાદ રાખે છે. અમે મુલાકાતો અને ક્લિક અનામી રીતે ગણીએ છીએ (જેમ કે કઈ ભાષા અને કઈ લિંક વપરાય છે). અમે ડેટા વેચતા નથી."],
+    ["માહિતી બદલાઈ શકે છે","કાર્યક્રમો, ફોન નંબર, સમય અને પાત્રતા વારંવાર બદલાય છે. જતાં પહેલાં સંસ્થા સાથે ખાતરી કરી લો."]]]
+};
+(function(){
+  var orig2 = applyLanguage;
+  function withTel(el, text){
+    el.textContent = '';
+    text.split(/(911|988)/).forEach(function(p){
+      if (p === '911' || p === '988') { var a = document.createElement('a'); a.href = 'tel:' + p; a.className = 'tel-link'; a.textContent = p; el.appendChild(a); }
+      else if (p) { el.appendChild(document.createTextNode(p)); }
+    });
+  }
+  applyLanguage = function(code, name){
+    orig2(code, name);
+    var n = NOTICE[code] || NOTICE.en;
+    var s = document.getElementById('sn-short'), m = document.getElementById('sn-sum'), b = document.getElementById('sn-body');
+    if (s) withTel(s, n[0]);
+    if (m) m.textContent = n[1];
+    if (b) {
+      b.textContent = '';
+      n[2].forEach(function(it){
+        var p = document.createElement('p'), st = document.createElement('strong'), sp = document.createElement('span');
+        st.textContent = it[0] + ': '; withTel(sp, it[1]);
+        p.appendChild(st); p.appendChild(sp); b.appendChild(p);
+      });
+    }
+  };
+})();
 (function(){
   var saved = null; try { saved = localStorage.getItem('faircareLang'); } catch (e) {}
   if (!saved) { try { var m = document.cookie.match(/(?:^|; )faircareLang=([a-z]+)/); if (m) saved = m[1]; } catch (e) {} }
